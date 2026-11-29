@@ -266,6 +266,36 @@ if [[ $(get_config DISABLE_CLOUD) == "no" ]] ; then
         fi
         ./rtmp &
         (sleep 30; ./watch_process) &
+        # With the cloud on, the Yi software decides the recording mode by
+        # itself (a person detection plan is needed). Apply camera.conf here
+        # as well, otherwise nothing is recorded on motion after a reboot.
+        (
+            sleep 40
+            if [[ $(get_camera_config SWITCH_ON) != "no" ]] ; then
+                ipc_cmd -t on
+                sleep 0.5
+            fi
+            if [[ $(get_camera_config SAVE_VIDEO_ON_MOTION) == "no" ]] ; then
+                ipc_cmd -v always
+            else
+                ipc_cmd -v detect
+            fi
+            sleep 0.5
+            if [ "$HV" == "11" ] || [ "$HV" == "12" ]; then
+                ipc_cmd -1
+                sleep 0.5
+                if [[ $(get_camera_config MOTION_DETECTION) == "yes" ]] ; then
+                    ipc_cmd -O on
+                else
+                    ipc_cmd -O off
+                    sleep 0.5
+                    [[ $(get_camera_config AI_HUMAN_DETECTION) == "yes" ]] && ipc_cmd -a on
+                    [[ $(get_camera_config AI_VEHICLE_DETECTION) == "yes" ]] && ipc_cmd -E on
+                    [[ $(get_camera_config AI_ANIMAL_DETECTION) == "yes" ]] && ipc_cmd -N on
+                fi
+            fi
+            ipc_cmd -s $(get_camera_config SENSITIVITY)
+        ) &
     )
 else
     (

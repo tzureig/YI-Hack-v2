@@ -7,6 +7,9 @@ Für jedes Kameramodell gibt es ein eigenes Paket `MODELL_VERSION.tgz` (Modellta
 * **Von yi-hack 0.3.x oder 1.0.0:** Paket als `MODELL_x.x.x.tgz` ins Hauptverzeichnis der SD legen (z. B. `y211ga_x.x.x.tgz`), dann *Maintenance → Upgrade Firmware*.
 * **Prüfsummen:** `SHA256SUMS.txt`, Signatur `SHA256SUMS.txt.sig` (Ed25519)
 
+### Neu in 1.1.4
+* **Aufnahme bei Bewegung auch mit eingeschalteter Cloud:** Bei eingeschalteter Cloud wurden die Aufnahme-Einstellungen aus `camera.conf` beim Start gar nicht angewendet, die Yi-Software entschied allein und nahm ohne Abo nichts auf. Jetzt werden sie 40 Sekunden nach dem Start gesetzt (Bewegung, Empfindlichkeit, Aufnahmemodus).
+
 ### Neu in 1.1.3
 * **Wächter startete den Videoserver ständig neu:** War „RTSP-Server-Programm“ leer gespeichert, hielt der Wächter den Server für go2rtc und startete ihn alle 15 Sekunden neu („No running processes“). Leer oder unbekannt gilt jetzt als Standard, und ein leerer Wert wird beim Start repariert.
 * **Leeres Auswahlfeld wird nicht mehr gespeichert:** Die Weboberfläche schreibt keine leeren Auswahlfelder mehr zurück. Das war der Auslöser für den leeren Wert (Safari-Anzeigefehler aus 1.1.1 und früher, in 1.1.2 behoben).
