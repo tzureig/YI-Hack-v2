@@ -7,6 +7,9 @@ Für jedes Kameramodell gibt es ein eigenes Paket `MODELL_VERSION.tgz` (Modellta
 * **Von yi-hack 0.3.x oder 1.0.0:** Paket als `MODELL_x.x.x.tgz` ins Hauptverzeichnis der SD legen (z. B. `y211ga_x.x.x.tgz`), dann *Maintenance → Upgrade Firmware*.
 * **Prüfsummen:** `SHA256SUMS.txt`, Signatur `SHA256SUMS.txt.sig` (Ed25519)
 
+### Nächste Version
+* **Aufnahme bei Bewegung statt nur bei Personen:** 1.0.1 schaltete die KI-Personenerkennung als einzigen Auslöser ein. Die braucht bei Yi ein Cloud-Abo und löst ohne Abo nie aus, die Kamera nahm dann gar nichts auf. Ab Werk nimmt sie jetzt wieder bei jeder Bewegung auf. Wer schon 1.0.1 oder neuer hat: unter *Kamera* „Bewegungserkennung“ einschalten und „KI-Personenerkennung“ aus.
+
 ### Neu in 1.1.2
 * **Deutsch und Englisch:** Oben im Menü schaltet **DE/EN** die ganze Weboberfläche um. Die Wahl merkt sich der Browser, ab Werk gilt die Browsersprache. Einstellungswerte bleiben unverändert.
 * **Auswahlfelder repariert:** In Safari blieben die Auswahlfelder (z. B. „RTSP server program“) leer, weil die Zeilenhöhe des alten blauen Designs den Text aus dem Feld schob. Sie passen jetzt zum neuen Design in Hell und Dunkel.

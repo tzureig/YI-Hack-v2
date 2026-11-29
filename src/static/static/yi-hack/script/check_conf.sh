@@ -93,7 +93,7 @@ SWITCH_ON=yes
 SAVE_VIDEO_ON_MOTION=yes
 MOTION_DETECTION=no
 SENSITIVITY=low
-AI_HUMAN_DETECTION=yes
+AI_HUMAN_DETECTION=no
 AI_VEHICLE_DETECTION=no
 AI_ANIMAL_DETECTION=no
 FACE_DETECTION=no
@@ -186,16 +186,17 @@ sed -i "s/^TIZ_REC_PERSON=/YIV2_REC_PERSON=/; s/^TIZ_V102=/YIV2_V102=/" $SYSTEM_
 # Releases moved to tzureig/YI-Hack-v2 (the old name only works via redirect)
 sed -i "s|^AUTO_UPDATE_REPO=tzureig/YI-Hack-Tiz$|AUTO_UPDATE_REPO=tzureig/YI-Hack-v2|" $SYSTEM_CONF_FILE
 
-# YI-Hack-v2: record to the SD card when a person is detected. Applied once
-# to existing installations (marker YIV2_REC_PERSON), later changes in the web
-# interface are kept.
+# YI-Hack-v2: record to the SD card on motion. Applied once to existing
+# installations (marker YIV2_REC_PERSON), later changes in the web interface
+# are kept. Person-only detection is NOT forced: Yi's AI detection needs a
+# cloud plan and never triggers without one (no recordings at all).
 if ! grep -q "^YIV2_REC_PERSON=done" $SYSTEM_CONF_FILE; then
     sed -i "s/^REC_WITHOUT_CLOUD=.*/REC_WITHOUT_CLOUD=yes/" $SYSTEM_CONF_FILE
     if grep -q "^FREE_SPACE=0$" $SYSTEM_CONF_FILE; then
         # delete the oldest recordings when less than 10 % of the SD is free
         sed -i "s/^FREE_SPACE=0$/FREE_SPACE=10/" $SYSTEM_CONF_FILE
     fi
-    sed -i "s/^SWITCH_ON=.*/SWITCH_ON=yes/; s/^SAVE_VIDEO_ON_MOTION=.*/SAVE_VIDEO_ON_MOTION=yes/; s/^MOTION_DETECTION=.*/MOTION_DETECTION=no/; s/^AI_HUMAN_DETECTION=.*/AI_HUMAN_DETECTION=yes/" $CAMERA_CONF_FILE
+    sed -i "s/^SWITCH_ON=.*/SWITCH_ON=yes/; s/^SAVE_VIDEO_ON_MOTION=.*/SAVE_VIDEO_ON_MOTION=yes/" $CAMERA_CONF_FILE
     echo "YIV2_REC_PERSON=done" >> $SYSTEM_CONF_FILE
 fi
 
