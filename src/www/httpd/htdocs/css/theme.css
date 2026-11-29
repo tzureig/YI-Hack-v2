@@ -286,8 +286,81 @@ input:focus + .slider {
     box-shadow: 0 0 0 3px var(--tz-accent-soft);
 }
 
-.standard-select::after {
+/* Dropdowns: the old custom.css draws a blue box with line-height 3. Safari
+   applies that line-height inside the 40px select and pushes the text out of
+   view (empty field), so the box is restyled completely here. */
+.standard-select {
+    width: auto;
+    min-width: 12em;
+    max-width: 100%;
+    height: 40px;
+    line-height: normal;
+    background: var(--tz-surface-2);
+    border: 1px solid var(--tz-border);
+    border-radius: 10px;
+    overflow: hidden;
+    display: inline-block;
+}
+
+.standard-select select {
+    display: block;
+    width: 100%;
+    height: 38px;
+    line-height: 38px;
+    margin: 0;
+    padding: 0 36px 0 12px;
+    border: 0 !important;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--tz-text);
+    font-size: 1.4rem;
+    text-overflow: ellipsis;
+}
+
+.standard-select select:focus {
+    box-shadow: none;
+}
+
+.standard-select:focus-within {
+    border-color: var(--tz-accent);
+    box-shadow: 0 0 0 3px var(--tz-accent-soft);
+}
+
+.standard-select::after,
+.live-controls .standard-select::after {
+    content: '\25BE';
+    top: 0;
+    bottom: 0;
+    padding: 0 12px;
+    line-height: 38px;
+    background: transparent;
     color: var(--tz-muted);
+    font-size: 1.4rem;
+}
+
+.standard-select:hover::after {
+    color: var(--tz-accent);
+}
+
+.live-controls .standard-select {
+    height: 40px;
+    line-height: normal;
+}
+
+select option {
+    color: var(--tz-text);
+    background: var(--tz-surface);
+}
+
+/* language switch in the menu */
+#lang-switch {
+    display: inline-block;
+    height: 24px;
+    line-height: 24px;
+    vertical-align: middle;
+    font-weight: 700;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
 }
 
 /* ---------- status badges (status page) ---------- */

@@ -208,8 +208,14 @@ SSH_HASH=$(get_config SSH_PASSWORD_HASH)
 sed -i 's|:/root:|:/tmp/sd/yi-hack:|g' /etc/passwd
 if [ ! -z "$SSH_HASH" ]; then
     log "Setting SSH password"
-    sed -i 's|^root::|root:x:|g' /etc/passwd
-    sed -i "s|^root:[^:]*:|root:${SSH_HASH}:|" /etc/shadow
+    # The stock firmware may keep its own root hash directly in /etc/passwd:
+    # that one wins over /etc/shadow, so always use "x"
+    sed -i 's|^root:[^:]*:|root:x:|' /etc/passwd
+    if grep -q '^root:' /etc/shadow 2>/dev/null; then
+        sed -i "s|^root:[^:]*:|root:${SSH_HASH}:|" /etc/shadow
+    else
+        echo "root:${SSH_HASH}:0:0:99999:7:::" >> /etc/shadow
+    fi
 fi
 chmod 0600 /etc/passwd
 chmod 0600 /etc/shadow

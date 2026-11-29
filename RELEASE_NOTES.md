@@ -7,6 +7,11 @@ Für jedes Kameramodell gibt es ein eigenes Paket `MODELL_VERSION.tgz` (Modellta
 * **Von yi-hack 0.3.x oder 1.0.0:** Paket als `MODELL_x.x.x.tgz` ins Hauptverzeichnis der SD legen (z. B. `y211ga_x.x.x.tgz`), dann *Maintenance → Upgrade Firmware*.
 * **Prüfsummen:** `SHA256SUMS.txt`, Signatur `SHA256SUMS.txt.sig` (Ed25519)
 
+### Neu in 1.1.2
+* **Deutsch und Englisch:** Oben im Menü schaltet **DE/EN** die ganze Weboberfläche um. Die Wahl merkt sich der Browser, ab Werk gilt die Browsersprache. Einstellungswerte bleiben unverändert.
+* **Auswahlfelder repariert:** In Safari blieben die Auswahlfelder (z. B. „RTSP server program“) leer, weil die Zeilenhöhe des alten blauen Designs den Text aus dem Feld schob. Sie passen jetzt zum neuen Design in Hell und Dunkel.
+* **SSH-Passwort wird angenommen:** Stand in `/etc/passwd` noch das Werkspasswort der Kamera, galt dieses statt des in der Weboberfläche gesetzten. Jetzt gilt immer das eigene Passwort (nach dem Update einmal neu speichern).
+
 ### Neu in 1.1.1
 * **Ursache von „No package for this model“:** Die Paketsuche des alten Updaters (`grep | awk | head -n1`) liefert auf der Kamera nichts, vermutlich fehlt `head`. Der Updater bis 1.0.3 brauchte ihn, um das Paket in `SHA256SUMS.txt` zu finden. Ab 1.1 kommt er ohne `head` aus. Auch Statusseite („Last reboot“) und eindeutige MQTT-Namen nutzten `head`, das ist behoben. Der Release-Build prüft das jetzt.
 * **Von 1.0.x aktualisieren (getestet auf y211ga):** Der Knopf *Upgrade Firmware* nutzt noch den alten Updater und scheitert. Stattdessen einmal unter *Configuration → Crontab* diese Zeile eintragen, *Save Configuration*, dann *Maintenance → Reboot* und 5 Minuten warten, **ohne** auf Check/Upgrade zu klicken. Die Kamera lädt den neuen Updater (SHA-256 geprüft) und installiert selbst. Danach die Zeile wieder löschen:

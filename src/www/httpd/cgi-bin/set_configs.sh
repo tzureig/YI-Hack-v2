@@ -119,8 +119,14 @@ for ROW in $ROWS; do
         if [ -n "$HASH" ]; then
             # An empty password field in /etc/passwd makes dropbear ignore
             # /etc/shadow (it then refused every password until a reboot)
-            sed -i 's|^root::|root:x:|' /etc/passwd
-            sed -i "s|^root:[^:]*:|root:${HASH}:|" /etc/shadow
+            # The stock firmware may keep its own root hash directly in
+            # /etc/passwd: that one wins over /etc/shadow, so always use "x"
+            sed -i 's|^root:[^:]*:|root:x:|' /etc/passwd
+            if grep -q '^root:' /etc/shadow 2>/dev/null; then
+                sed -i "s|^root:[^:]*:|root:${HASH}:|" /etc/shadow
+            else
+                echo "root:${HASH}:0:0:99999:7:::" >> /etc/shadow
+            fi
         else
             sed -i "s|^root:[^:]*:|root::|" /etc/shadow
         fi

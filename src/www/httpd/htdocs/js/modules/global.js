@@ -3,6 +3,9 @@ var APP = APP || {};
 APP.global = (function($) {
 
     function init() {
+        if (APP.i18n) {
+            APP.i18n.init();
+        }
         registerEventHandler();
         initPage();
     }
