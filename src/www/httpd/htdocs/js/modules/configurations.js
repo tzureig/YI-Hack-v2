@@ -55,6 +55,8 @@ APP.configurations = (function($) {
             var key = $(this).attr('data-key');
             if ($(this).is('input[type="checkbox"]'))
                 configs[key] = $(this).prop('checked') ? 'yes' : 'no';
+            else if ($(this).is('select') && !$(this).prop('value'))
+                return; // no option selected: keep the stored value (an empty RTSP_ALT broke the watchdog)
             else
                 configs[key] = $(this).prop('value');
         });

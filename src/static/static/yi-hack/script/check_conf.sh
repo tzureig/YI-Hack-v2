@@ -183,6 +183,8 @@ done
 # Markers of earlier versions had a different prefix: rename them so that the
 # one-time changes below are not applied a second time.
 sed -i "s/^TIZ_REC_PERSON=/YIV2_REC_PERSON=/; s/^TIZ_V102=/YIV2_V102=/" $SYSTEM_CONF_FILE
+# Repair an empty RTSP server program (saved by mistake from a blank dropdown)
+sed -i "s/^RTSP_ALT=$/RTSP_ALT=standard/" $SYSTEM_CONF_FILE
 # Releases moved to tzureig/YI-Hack-v2 (the old name only works via redirect)
 sed -i "s|^AUTO_UPDATE_REPO=tzureig/YI-Hack-Tiz$|AUTO_UPDATE_REPO=tzureig/YI-Hack-v2|" $SYSTEM_CONF_FILE
 

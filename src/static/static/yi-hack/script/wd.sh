@@ -601,6 +601,12 @@ fi
 RTSP_PORT_HEX=$(printf "%04X" $RTSP_PORT_NUMBER)
 
 RTSP_ALT=$(get_config RTSP_ALT)
+# An empty or unknown value means the standard server (an empty value used to
+# select the go2rtc check and restarted a healthy rRTSPServer every 15 s)
+case "$RTSP_ALT" in
+    alternative|go2rtc) ;;
+    *) RTSP_ALT=standard ;;
+esac
 
 # Remote syslog is on when system.sh started syslogd (SYSLOG_SERVER set)
 SYSLOG=no
